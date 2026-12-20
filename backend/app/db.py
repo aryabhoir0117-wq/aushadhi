@@ -1,0 +1,21 @@
+from motor.motor_asyncio import AsyncIOMotorClient
+
+from app.config import settings
+
+client: AsyncIOMotorClient | None = None
+
+
+async def connect():
+    global client
+    client = AsyncIOMotorClient(settings.mongodb_uri, serverSelectionTimeoutMS=5000)
+    await client.admin.command("ping")
+    db = client[settings.mongodb_db]
+    await db.users.create_index("email", unique=True)
+    await db.family_profiles.create_index("owner_id")
+async def close():
+    if client is not None:
+        client.close()
+
+
+def get_db():
+    return client[settings.mongodb_db]

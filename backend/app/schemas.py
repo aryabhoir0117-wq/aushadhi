@@ -1,5 +1,5 @@
 from pydantic import BaseModel, EmailStr, Field, field_validator
-from datetime import date
+from datetime import date, datetime
 from typing import Literal
 
 class RegisterIn(BaseModel):
@@ -66,3 +66,43 @@ class FamilyOut(BaseModel):
     relation: str
     date_of_birth: date | None = None
     is_self: bool
+class MedicineItem(BaseModel):
+    id: str
+    name: str
+    strength: str | None = None
+    dosage: str | None = None
+    frequency: str | None = None
+    duration: str | None = None
+    instructions: str | None = None
+    confidence: float | None = None
+    legible: bool = True
+    needs_review: bool = False
+    verified: bool = False
+
+
+class PrescriptionOut(BaseModel):
+    id: str
+    profile_id: str
+    original_name: str
+    status: str
+    prescription_date: str | None = None
+    doctor_name: str | None = None
+    notes: str | None = None
+    medicines: list[MedicineItem]
+    created_at: datetime
+
+
+class MedicineEdit(BaseModel):
+    id: str | None = None
+    name: str = Field(min_length=1, max_length=120)
+    strength: str | None = Field(default=None, max_length=60)
+    dosage: str | None = Field(default=None, max_length=60)
+    frequency: str | None = Field(default=None, max_length=80)
+    duration: str | None = Field(default=None, max_length=60)
+    instructions: str | None = Field(default=None, max_length=300)
+
+
+class VerifyIn(BaseModel):
+    prescription_date: str | None = Field(default=None, max_length=40)
+    doctor_name: str | None = Field(default=None, max_length=100)
+    medicines: list[MedicineEdit] = Field(max_length=50)

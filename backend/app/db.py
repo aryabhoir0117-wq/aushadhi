@@ -12,6 +12,7 @@ async def connect():
     db = client[settings.mongodb_db]
     await db.users.create_index("email", unique=True)
     await db.family_profiles.create_index("owner_id")
+    await db.prescriptions.create_index([("owner_id", 1), ("profile_id", 1)])
 async def close():
     if client is not None:
         client.close()

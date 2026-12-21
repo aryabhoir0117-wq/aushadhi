@@ -5,7 +5,15 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app import db
 from app.config import settings
-from app.routers import auth, family, medicine_scanner, medicines, prescriptions, users
+from app.routers import (
+    assistant,
+    auth,
+    family,
+    medicine_scanner,
+    medicines,
+    prescriptions,
+    users,
+)
 
 
 @asynccontextmanager
@@ -31,6 +39,7 @@ app.include_router(family.router)
 app.include_router(prescriptions.router)
 app.include_router(medicines.router)
 app.include_router(medicine_scanner.router)
+app.include_router(assistant.router)
 
 
 @app.get("/health")

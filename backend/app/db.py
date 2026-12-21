@@ -18,6 +18,12 @@ async def connect():
         [("owner_id", 1), ("medicine_id", 1)], unique=True
     )
     await db.medicines.create_index("barcodes")
+    await db.user_medicines.create_index([("owner_id", 1), ("profile_id", 1), ("status", 1)])
+    await db.medication_schedules.create_index([("owner_id", 1), ("profile_id", 1)])
+    await db.medication_logs.create_index(
+        [("schedule_id", 1), ("date", 1), ("time", 1)], unique=True
+    )
+    await db.medication_logs.create_index([("owner_id", 1), ("profile_id", 1), ("date", 1)])
 
 
 async def close():

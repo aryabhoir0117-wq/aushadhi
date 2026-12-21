@@ -8,10 +8,12 @@ from app.config import settings
 from app.routers import (
     assistant,
     auth,
+    cabinet,
     family,
     medicine_scanner,
     medicines,
     prescriptions,
+    schedules,
     users,
 )
 
@@ -25,9 +27,17 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
+# The Android app (Capacitor) calls the API from these origins.
+ALLOWED_ORIGINS = [
+    settings.frontend_origin,
+    "capacitor://localhost",
+    "https://localhost",
+    "http://localhost",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin],
+    allow_origins=ALLOWED_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -40,6 +50,8 @@ app.include_router(prescriptions.router)
 app.include_router(medicines.router)
 app.include_router(medicine_scanner.router)
 app.include_router(assistant.router)
+app.include_router(cabinet.router)
+app.include_router(schedules.router)
 
 
 @app.get("/health")

@@ -1,12 +1,12 @@
-from contextlib import asynccontextmanager
+﻿from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app import db
 from app.config import settings
-from app.routers import auth, family, users
-from app.routers import auth, family, prescriptions, users
+from app.routers import auth, family, medicine_scanner, medicines, prescriptions, users
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -29,6 +29,9 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(family.router)
 app.include_router(prescriptions.router)
+app.include_router(medicines.router)
+app.include_router(medicine_scanner.router)
+
 
 @app.get("/health")
 async def health():

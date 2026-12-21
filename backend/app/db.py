@@ -1,4 +1,4 @@
-from motor.motor_asyncio import AsyncIOMotorClient
+﻿from motor.motor_asyncio import AsyncIOMotorClient
 
 from app.config import settings
 
@@ -13,6 +13,13 @@ async def connect():
     await db.users.create_index("email", unique=True)
     await db.family_profiles.create_index("owner_id")
     await db.prescriptions.create_index([("owner_id", 1), ("profile_id", 1)])
+    await db.medicine_scans.create_index([("owner_id", 1), ("profile_id", 1)])
+    await db.medicine_favourites.create_index(
+        [("owner_id", 1), ("medicine_id", 1)], unique=True
+    )
+    await db.medicines.create_index("barcodes")
+
+
 async def close():
     if client is not None:
         client.close()

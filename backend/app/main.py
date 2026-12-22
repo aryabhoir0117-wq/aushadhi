@@ -15,7 +15,9 @@ from app.routers import (
     inventory,
     medicine_scanner,
     medicines,
+    notifications,
     prescriptions,
+    reports,
     schedules,
     users,
 )
@@ -28,22 +30,29 @@ async def lifespan(app: FastAPI):
     await db.close()
 
 
+def allowed_origins():
+    raw = settings.cors_origins.strip()
+    if raw == "*":
+        return ["*"]
+    origins = [
+        settings.frontend_origin,
+        "capacitor://localhost",
+        "https://localhost",
+        "http://localhost",
+    ]
+    return origins + [o.strip() for o in raw.split(",") if o.strip()]
+
+
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
-# The Android app (Capacitor) calls the API from these origins.
-ALLOWED_ORIGINS = [
-    settings.frontend_origin,
-    "capacitor://localhost",
-    "https://localhost",
-    "http://localhost",
-]
-
+# The app sends a bearer token in a header (no cookies), so credentials are not needed.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=ALLOWED_ORIGINS,
-    allow_credentials=True,
+    allow_origins=allowed_origins(),
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Disposition"],
 )
 
 app.include_router(auth.router)
@@ -58,6 +67,8 @@ app.include_router(schedules.router)
 app.include_router(interactions.router)
 app.include_router(inventory.router)
 app.include_router(history.router)
+app.include_router(notifications.router)
+app.include_router(reports.router)
 
 
 @app.get("/health")

@@ -27,6 +27,12 @@ async def connect():
     await db.inventory_events.create_index([("cabinet_id", 1), ("created_at", -1)])
     await db.interactions.create_index("medicines")
     await db.audit_logs.create_index([("owner_id", 1), ("at", -1)])
+    await db.notifications.create_index([("owner_id", 1), ("key", 1)], unique=True)
+    await db.notifications.create_index(
+        [("owner_id", 1), ("profile_id", 1), ("read", 1), ("created_at", -1)]
+    )
+    await db.devices.create_index("token", unique=True)
+    await db.devices.create_index("owner_id")
 
 
 async def close():

@@ -24,6 +24,9 @@ async def connect():
         [("schedule_id", 1), ("date", 1), ("time", 1)], unique=True
     )
     await db.medication_logs.create_index([("owner_id", 1), ("profile_id", 1), ("date", 1)])
+    await db.inventory_events.create_index([("cabinet_id", 1), ("created_at", -1)])
+    await db.interactions.create_index("medicines")
+    await db.audit_logs.create_index([("owner_id", 1), ("at", -1)])
 
 
 async def close():

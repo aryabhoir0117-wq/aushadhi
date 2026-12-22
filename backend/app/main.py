@@ -10,6 +10,9 @@ from app.routers import (
     auth,
     cabinet,
     family,
+    history,
+    interactions,
+    inventory,
     medicine_scanner,
     medicines,
     prescriptions,
@@ -52,6 +55,9 @@ app.include_router(medicine_scanner.router)
 app.include_router(assistant.router)
 app.include_router(cabinet.router)
 app.include_router(schedules.router)
+app.include_router(interactions.router)
+app.include_router(inventory.router)
+app.include_router(history.router)
 
 
 @app.get("/health")

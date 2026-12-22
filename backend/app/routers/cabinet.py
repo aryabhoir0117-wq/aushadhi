@@ -249,4 +249,5 @@ async def delete_item(item_id: str, user: dict = Depends(get_current_user)):
     if schedule_ids:
         await db.medication_logs.delete_many({"schedule_id": {"$in": schedule_ids}})
         await db.medication_schedules.delete_many({"_id": {"$in": schedule_ids}})
+    await db.inventory_events.delete_many({"cabinet_id": doc["_id"]})    
     await db.user_medicines.delete_one({"_id": doc["_id"]})

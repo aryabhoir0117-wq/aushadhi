@@ -46,7 +46,7 @@ Prerequisite: Python 3.12 or 3.13 venv (PaddleOCR does not support 3.14 yet).
 - [ ] Unclear text flagged for manual confirmation; the system never guesses a medicine or dose
 - [ ] Verification screen data: user corrects and confirms, then saves
 - [ ] Collections: prescriptions, prescription_medicines
-Done when: a printed prescription is uploaded, parsed, corrected by the user and saved
+Done when: a printed prescription is l+uploaded, parsed, corrected by the user and saved
 under the right family profile; low-confidence items are visibly flagged.
 
 ## Sprint 4: Medicine scanner and knowledge centre
